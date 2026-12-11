@@ -1,0 +1,20 @@
+{
+    "name": "iconloom",
+    "version": "0.1.0",
+    "description": "Draw icons on a 24x24 grid of simple shapes, trace them from images, and export full-color and single-color SVG.",
+    "type": "module",
+    "main": "src/index.js",
+    "exports": {
+        ".": "./src/index.js",
+        "./editor.css": "./src/editor.css"
+    },
+    "files": ["src"],
+    "scripts": {
+        "test": "node --test",
+        "demo": "npx --yes serve ."
+    },
+    "keywords": ["icon", "svg", "editor", "pixel", "grid", "trace"],
+    "license": "MIT",
+    "repository": { "type": "git", "url": "git+https://github.com/geekahedron/iconloom.git" },
+    "engines": { "node": ">=18" }
+}
