@@ -787,9 +787,12 @@ export async function createEditor(root, options = {}) {
 
     function placement() {
         const n = design.size;
-        const fit = n / Math.max(ref.img.naturalWidth, ref.img.naturalHeight);
-        const w = ref.img.naturalWidth * fit * ref.zoom;
-        const h = ref.img.naturalHeight * fit * ref.zoom;
+        // An SVG with no size of its own can report zero; treat it as square.
+        const nw = ref.img.naturalWidth || 100;
+        const nh = ref.img.naturalHeight || nw;
+        const fit = n / Math.max(nw, nh);
+        const w = nw * fit * ref.zoom;
+        const h = nh * fit * ref.zoom;
         return { x: (n - w) / 2 + ref.dx, y: (n - h) / 2 + ref.dy, w, h };
     }
 
@@ -806,8 +809,8 @@ export async function createEditor(root, options = {}) {
     function sourceBackground(img) {
         try {
             const c = doc.createElement('canvas');
-            c.width = Math.max(1, Math.min(256, img.naturalWidth));
-            c.height = Math.max(1, Math.min(256, img.naturalHeight));
+            c.width = Math.max(1, Math.min(256, img.naturalWidth || 100));
+            c.height = Math.max(1, Math.min(256, img.naturalHeight || img.naturalWidth || 100));
             const ctx = c.getContext('2d', { willReadFrequently: true });
             ctx.drawImage(img, 0, 0, c.width, c.height);
             return imageBackground(ctx.getImageData(0, 0, c.width, c.height));
