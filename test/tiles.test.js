@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createDesign, setTile, getTile, toJSON, fromJSON, removePaletteColor, addPaletteColor } from '../src/design.js';
-import { toSvg } from '../src/svg.js';
+import { createDesign, setTile, getTile, toJSON, fromJSON, removePaletteColor, addPaletteColor } from '../src/tiles.js';
+import { tilesToSvg as toSvg } from '../src/tiles-svg.js';
 
 function ringWithEye() {
     let d = createDesign({ palette: [{ color: '#ff0000' }, { color: '#000000', hole: true }] });
