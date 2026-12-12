@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { autofill, imageBackground } from '../src/autofill.js';
+import { autofillTiles as autofill, imageBackground } from '../src/autofill.js';
 
 function picture(w, h, paint) {
     const data = new Uint8ClampedArray(w * h * 4);

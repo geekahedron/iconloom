@@ -1,24 +1,19 @@
-import { tileList, isColor } from './design.js';
-import { tilesToPath } from './outline.js';
+import { isColor } from './model.js';
+import { compose } from './compose.js';
 
 /**
- * The design as an SVG string.
- *   mode 'color'  one merged path per palette colour, in palette order (later colours on top).
- *   mode 'single' every tile in one merged path filled with `fill` (default currentColor); colours marked as
- *                 holes are left out, so where they sit inside the icon they show as cut-outs.
+ * The design as an SVG string (paper.js must be loaded).
+ *   mode 'color'  one path per layer of colour, in drawing order.
+ *   mode 'single' the whole icon as one path filled with `fill` (default currentColor), with cut-outs.
  * `size` adds width and height in pixels; `title` adds an accessible name.
  */
-export function toSvg(design, { mode = 'color', fill = 'currentColor', size, title } = {}) {
-    const tiles = tileList(design);
+export function toSvg(design, { mode = 'color', fill = 'currentColor', size, title, paper, composed } = {}) {
+    const result = composed || compose(design, { paper });
     let body = '';
     if (mode === 'single') {
-        const kept = tiles.filter((t) => !design.palette[t.color]?.hole);
-        if (kept.length) body = `<path fill="${safeColor(fill)}" d="${tilesToPath(kept)}"/>`;
+        if (result.single) body = `<path fill="${safeColor(fill)}" d="${result.single}"/>`;
     } else {
-        design.palette.forEach((p, i) => {
-            const own = tiles.filter((t) => t.color === i);
-            if (own.length) body += `<path fill="${safeColor(p.color)}" d="${tilesToPath(own)}"/>`;
-        });
+        for (const layer of result.layers) body += `<path fill="${safeColor(design.palette[layer.color]?.color)}" d="${layer.d}"/>`;
     }
     const dims = size ? ` width="${Number(size)}" height="${Number(size)}"` : '';
     const label = title ? `<title>${escapeText(title)}</title>` : '';

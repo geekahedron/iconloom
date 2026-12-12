@@ -1,5 +1,6 @@
 import { SHAPE_NAMES, insideShape, rotations, coveredSides } from './shapes.js';
-import { createDesign, setTile } from './design.js';
+import { createDesign, setTile } from './tiles.js';
+import { objectsFromTiles } from './model.js';
 
 // A first draft of a design from a picture: sample each tile on a small grid of points, sort the points into
 // background and a few colours, then give each tile the one shape, turn and colour that agrees with the most points.
@@ -14,7 +15,18 @@ const ORDER = ['full', ...SHAPE_NAMES.filter((s) => s !== 'full')];
 // shapes win near-ties along straight edges and the outline comes out scalloped.
 const COST = { full: 0, bar: 0.03, triangle: 0.04, quarter: 0.08, notch: 0.12, half: 0.12, circle: 0.14 };
 
-export function autofill(image, { size = 24, colors = 3, samples = 8, palette = null, background = null } = {}) {
+/**
+ * A draft design of shape objects (one per colour) from a picture, with staircase edges smoothed into diagonals.
+ * See autofillTiles for the options; `simplify` (default 0.75 grid units) sets how much to smooth, 0 for none.
+ */
+export function autofill(image, { simplify = 0.75, ...options } = {}) {
+    // Straight pieces only: smoothing turns their staircases into clean edges, where tile curves would leave bumps.
+    return objectsFromTiles(autofillTiles(image, { shapes: ['full', 'triangle', 'bar'], ...options }), { simplify });
+}
+
+/** The same draft as a tile grid (version 1 design). */
+export function autofillTiles(image, { size = 24, colors = 3, samples = 8, palette = null, background = null, shapes = null } = {}) {
+    const order = shapes ? ORDER.filter((s) => shapes.includes(s)) : ORDER;
     const points = samplePoints(image, size, samples);
     const empty = backgroundTest(points, size, samples, background);
     const filled = [];
@@ -25,7 +37,7 @@ export function autofill(image, { size = 24, colors = 3, samples = 8, palette = 
     for (let i = 0; i < points.length; i++) if (!empty[i]) labels[i] = nearest(points[i], centres);
 
     const masks = {};
-    for (const shape of ORDER) {
+    for (const shape of order) {
         masks[shape] = [];
         for (let rot = 0; rot < rotations(shape); rot++) {
             const m = new Uint8Array(samples * samples);
@@ -56,7 +68,7 @@ export function autofill(image, { size = 24, colors = 3, samples = 8, palette = 
             const ranked = [{ score: blank, tile: null }];
             const present = [...counts.keys()].filter((c) => counts[c] > 0).sort((a, b) => counts[b] - counts[a]);
             for (const color of present) {
-                for (const shape of ORDER) {
+                for (const shape of order) {
                     masks[shape].forEach((m, rot) => {
                         let score = -(COST[shape] ?? 0.1) * per;
                         for (let k = 0; k < per; k++) {

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iconloom: draw icons on a grid</title>
+<meta name="description" content="Draw clean SVG icons on a 24×24 grid with points, curves and stamped shapes. Trace or auto-fill from an image, and export full-color and single-color SVG.">
+<link rel="stylesheet" href="src/editor.css">
+<style>
+    :root { color-scheme: light; }
+    body { margin: 0; background: #f6f7f9; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2328; }
+    header, main, footer { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    header { display: flex; align-items: baseline; gap: 14px; padding-top: 18px; padding-bottom: 10px; flex-wrap: wrap; }
+    header h1 { font-size: 22px; margin: 0; }
+    header p { margin: 0; color: #6b7280; }
+    main > div { background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+    footer { color: #6b7280; font-size: 13px; padding-top: 14px; padding-bottom: 24px; }
+    footer a { color: inherit; }
+    noscript, .error { display: block; padding: 20px; color: #b42318; }
+    @media (max-width: 600px) { header, main, footer { padding: 0 8px; } main > div { padding: 10px; } }
+</style>
+</head>
+<body>
+<header>
+    <h1>Iconloom</h1>
+    <p>Draw icons on a grid, trace them from a picture, and export SVG in full color and in one color.</p>
+</header>
+<main>
+    <div id="editor"><noscript>Iconloom needs JavaScript.</noscript></div>
+</main>
+<footer>
+    Your work is kept in this browser only. <a href="https://github.com/geekahedron/iconloom">Source on GitHub</a> (MIT).
+</footer>
+<script type="module">
+    import { createEditor } from './src/index.js';
+
+    const KEY = 'iconloom-design';
+    let start;
+    try { start = JSON.parse(localStorage.getItem(KEY)); } catch { start = null; }
+
+    const mount = document.getElementById('editor');
+    let editor;
+    const open = (design) => createEditor(mount, {
+        design: design || undefined,
+        onChange: () => { try { localStorage.setItem(KEY, JSON.stringify(editor.toJSON())); } catch {} },
+    });
+    open(start).catch(() => open(null)).then((e) => { editor = e; window.editor = e; }).catch((err) => {
+        mount.innerHTML = '<p class="error"></p>';
+        mount.firstChild.textContent = 'Iconloom could not start: ' + err.message;
+    });
+</script>
+</body>
+</html>

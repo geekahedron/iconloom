@@ -7,7 +7,6 @@
     --il-accent: #f4623a;
     --il-dark: #1f2328;
     --il-radius: 8px;
-    --il-paint: #f4623a;
     color: var(--il-fg);
     background: var(--il-bg);
     font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -28,16 +27,40 @@
 .il-btn[aria-pressed="true"] { border-color: var(--il-accent); box-shadow: inset 0 0 0 1px var(--il-accent); }
 .il-btn:focus-visible, .il-grid:focus-visible { outline: 2px solid var(--il-accent); outline-offset: 2px; }
 .il-primary { background: var(--il-accent); border-color: var(--il-accent); color: #fff; }
-.il-shape { width: 38px; height: 38px; padding: 7px; }
-.il-shape svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.il-tool { width: 38px; height: 38px; padding: 7px; }
+.il-tool svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.il-sep { width: 1px; background: var(--il-line); margin: 0 4px; }
+.il-seg { display: inline-flex; }
+.il-seg .il-btn { border-radius: 0; }
+.il-seg .il-btn:first-child { border-radius: var(--il-radius) 0 0 var(--il-radius); }
+.il-seg .il-btn:last-child { border-radius: 0 var(--il-radius) var(--il-radius) 0; margin-left: -1px; }
+.il-actions .il-btn { padding: 4px 8px; font-size: 13px; }
+.il-select { font: inherit; padding: 4px 6px; border: 1px solid var(--il-line); border-radius: var(--il-radius); background: var(--il-bg); color: inherit; }
+.il-hint { font-size: 12px; color: var(--il-muted); margin-top: 6px; min-height: 2.8em; }
 
 .il-stage { aspect-ratio: 1; width: 100%;
             background: repeating-conic-gradient(#eef0f3 0 25%, #fff 0 50%) 0 0 / 16px 16px;
             border: 1px solid var(--il-line); border-radius: var(--il-radius); overflow: hidden; }
 .il-grid { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
-.il-lines { fill: none; stroke: rgba(31, 35, 40, .18); stroke-width: 1px; vector-effect: non-scaling-stroke; pointer-events: none; }
-.il-ghost { fill: var(--il-paint); opacity: .45; pointer-events: none; }
-.il-cursor { fill: none; stroke: var(--il-accent); stroke-width: 2px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.il-lines { fill: none; stroke: rgba(31, 35, 40, .16); stroke-width: 1px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.il-art, .il-cuts { pointer-events: none; }
+.il-cuts path { fill: none; stroke: #c0392b; stroke-width: 1.5px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.il-hit path { fill: transparent; stroke: transparent; pointer-events: all; cursor: move; }
+.il[data-tool="pen"] .il-hit, .il[data-tool="stamp"] .il-hit { pointer-events: none; }
+.il-box { fill: none; stroke: var(--il-accent); stroke-width: 1px; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; pointer-events: none; }
+.il-outline { fill: none; stroke: var(--il-accent); stroke-width: 1.5px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.il-arm { stroke: var(--il-accent); stroke-width: 1px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.il-node { fill: #fff; stroke: var(--il-accent); stroke-width: 1.5px; vector-effect: non-scaling-stroke; cursor: grab; }
+.il-node.il-smooth { rx: 0.2; }
+.il-node.il-on { fill: var(--il-accent); }
+.il-node.il-first { fill: var(--il-accent); }
+.il-handle { fill: var(--il-accent); stroke: #fff; stroke-width: 1px; vector-effect: non-scaling-stroke; cursor: grab; }
+.il-pen { fill: none; stroke: var(--il-accent); stroke-width: 2px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.il-band { stroke: var(--il-accent); stroke-width: 1px; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; pointer-events: none; }
+.il-draft .il-node { pointer-events: none; }
+.il-dot { fill: var(--il-accent); pointer-events: none; }
+.il-stamp { fill: var(--il-accent); opacity: .35; pointer-events: none; }
+.il-marquee { fill: rgba(244, 98, 58, .08); stroke: var(--il-accent); stroke-width: 1px; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; pointer-events: none; }
 
 .il-swatches { display: flex; flex-wrap: wrap; gap: 6px; }
 .il-swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--il-bg); box-shadow: 0 0 0 1px var(--il-line); cursor: pointer; padding: 0; }
